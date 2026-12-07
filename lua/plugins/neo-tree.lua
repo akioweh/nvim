@@ -2,12 +2,8 @@
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",
-    lazy = false,
-    priority = 400,
-    init = nil,
     opts = {
       window = {
-        position = "left",
         width = 28,
         mappings = {
           ["j"] = function(state)
@@ -15,8 +11,6 @@ return {
             require("neo-tree.ui.renderer").focus_node(state, node:get_parent_id())
           end,
           ["d"] = "trash",
-          ["u"] = "undo",
-          ["U"] = "restore_from_trash",
           ["gx"] = {
             function(state)
               require("lazy.util").open(state.tree:get_node().path, { system = true })
@@ -29,6 +23,9 @@ return {
         winbar = true,
         statusline = true,
       },
+      default_component_configs = {
+        indent = { with_expanders = true },
+      },
       filesystem = {
         hijack_netrw_behavior = "open_current",
       },
@@ -38,8 +35,16 @@ return {
     "antosha417/nvim-lsp-file-operations",
     main = "lsp-file-operations",
     dependencies = {
-      "nvim-neo-tree/neo-tree.nvim",
+      {
+        "nvim-neo-tree/neo-tree.nvim",
+        opts = {
+          -- HACK: Lazyvim-temp;
+          -- remove LazyVim's Snacks.rename handlers in favor of nvim-lsp-file-operations
+          event_handlers = {},
+        },
+      },
     },
     opts = {},
+    -- NOTE: we also need to advertise client capabilities, but LazyVim does this currently
   },
 }

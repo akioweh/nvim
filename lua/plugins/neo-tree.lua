@@ -1,16 +1,6 @@
 ---@type LazySpec
 return {
   {
-    "antosha417/nvim-lsp-file-operations",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-neo-tree/neo-tree.nvim",
-    },
-    config = function()
-      require("lsp-file-operations").setup()
-    end,
-  },
-  {
     "nvim-neo-tree/neo-tree.nvim",
     lazy = false,
     priority = 400,
@@ -43,5 +33,13 @@ return {
         hijack_netrw_behavior = "open_current",
       },
     },
+  },
+  {
+    "antosha417/nvim-lsp-file-operations",
+    main = "lsp-file-operations",
+    dependencies = {
+      "nvim-neo-tree/neo-tree.nvim",
+    },
+    opts = {},
   },
 }

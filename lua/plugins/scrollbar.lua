@@ -43,15 +43,36 @@ return {
       },
     },
     config = function(_, opts)
-      --- make git mark cells have transparent background
+      --- Returns f(target) where mix(f(target), blend_color, blend / 100) == target.
+      --- Note that this is not always possible due to "clipping".
+      ---@param target integer desired rendered color (0xRRGGBB)
+      ---@param blend_color integer color that we will be blending with (0xRRGGBB)
+      ---@param blend integer blend factor (0–100)
+      ---@return integer
+      local function unblend(target, blend_color, blend)
+        local rgb = 0
+        for _, shift in ipairs({ 16, 8, 0 }) do -- most un-Lua code known to man
+          local _target = bit.band(bit.rshift(target, shift), 0xff)
+          local _blend_color = bit.band(bit.rshift(blend_color, shift), 0xff)
+          -- Round up because nvim rounds the blended channel down.
+          local channel = math.ceil((100 * _target - blend * _blend_color) / (100 - blend))
+          rgb = rgb + bit.lshift(math.max(0, math.min(255, channel)), shift)
+        end
+        return rgb
+      end
+
       local function set_highlights()
         local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
-        vim.api.nvim_set_hl(0, "ScrollbarBase", { fg = normal.fg, bg = "NONE", blend = 100 })
+        vim.api.nvim_set_hl(0, "ScrollbarBase", { fg = normal.fg, blend = 100 })
         for _, kind in ipairs({ "Add", "Change", "Delete" }) do
           local highlight = vim.api.nvim_get_hl(0, { name = "GitSigns" .. kind, link = false })
-          ---@diagnostic disable-next-line: assign-type-mismatch
-          highlight.bg = "NONE"
-          highlight.blend = 0
+          --- HACK: we need `blend=100` for bg "transparency". However, this also blends the fg at 50/50 (with whatever is under)...
+          --- So, we compensate for this by negating the anticipated blending effect.
+          if highlight.fg and normal.fg then
+            highlight.fg = unblend(highlight.fg, normal.fg, 50) -- fg blend = highlight.blend / 2
+          end
+          highlight.bg = nil
+          highlight.blend = 100
           vim.api.nvim_set_hl(0, "ScrollbarGit" .. kind, highlight)
         end
       end

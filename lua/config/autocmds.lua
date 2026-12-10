@@ -3,9 +3,8 @@ local cac = vim.api.nvim_create_autocmd
 -- this works nicely, but is so verbose...
 cac("BufWritePre", {
   desc = "Apply Ruff fixes synchronously on save",
-  pattern = "*.py",
   callback = function(args)
-    if not LazyVim.format.enabled(args.buf) then
+    if vim.bo[args.buf].filetype ~= "python" or not LazyVim.format.enabled(args.buf) then
       return
     end
 

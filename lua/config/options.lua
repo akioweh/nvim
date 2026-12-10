@@ -10,6 +10,7 @@ vim.o.formatoptions = "tcro/qnlj"
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.o.exrc = true
+vim.opt.fillchars:append({ diff = " " })
 
 vim.g.have_nerd_font = true
 

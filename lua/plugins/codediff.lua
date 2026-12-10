@@ -4,11 +4,15 @@ return {
     "esmuellert/codediff.nvim",
     dependencies = { "MunifTanjim/nui.nvim" },
     cmd = "CodeDiff",
+    init = function()
+      vim.cmd.highlight("default link DiffRemovedLine DiffDelete")
+    end,
     opts = {
       highlights = {
         -- Line-level: accepts highlight group names or hex colors
         line_insert = "DiffAdd", -- Line-level insertions
-        line_delete = "DiffDelete", -- Line-level deletions
+        -- not using DiffDelete (default) as that's for "void" lines
+        line_delete = "DiffRemovedLine", -- Line-level deletions
 
         -- Character-level: accepts highlight group names or hex colors
         -- If specified, these override char_brightness calculation
@@ -30,6 +34,7 @@ return {
 
       -- Diff view behavior
       diff = {
+        filler_text = "",
         disable_inlay_hints = true, -- Disable inlay hints in diff windows for cleaner view
         max_computation_time_ms = 5000, -- Maximum time for diff computation (VSCode default)
         hide_merge_artifacts = false, -- Hide merge tool temp files (*.orig, *.BACKUP.*, *.BASE.*, *.LOCAL.*, *.REMOTE.*)

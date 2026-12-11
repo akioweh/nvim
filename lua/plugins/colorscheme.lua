@@ -14,6 +14,9 @@ return {
         local removed = blend(colors.red, colors.base, 0.18)
         local removed_line_no = { fg = colors.text, bg = blend(colors.text, removed, 0.10) }
         return {
+          -- default fold style is too distracting; make it more subtle
+          Folded = { bg = blend(colors.surface1, colors.base, 0.25), style = { "dim", "italic" } },
+
           -- diff colors (GitSigns, Snacks, Codediff)
           DiffDelete = { bg = colors.mantle }, -- reassign builtin color ("void" line)
           DiffRemovedLine = { bg = removed }, -- new custom color for non-void deleted lines

@@ -1,7 +1,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
----Add mapping only if lazy handler does not already exist
+---add mapping only if lazy handler does not already exist.
+---we use this to emulate the effect of plugins maps always being installed _after_ this file.
 ---@param mode string|string[]
 ---@param lhs string
 ---@param rhs string|function

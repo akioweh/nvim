@@ -29,48 +29,7 @@ local function clr(mode, lhs)
   add(mode, lhs, "<Nop>", { desc = "which_key_ignore" })
 end
 
----{ builtin-operator : desired-lhs }
----@type table<string, string>
-local op_maps = {}
-
----nmap a key (that is an operator) and also recognize its doubled form by selectively omapping it
----@param key string
----@param op string
-local function nmapop(key, op)
-  add("n", key, op)
-  op_maps[op] = key
-end
-
----cleanup hook to remove the ephemeral omode map
-local op_unmapper ---@type function?
-
-local operator_alias_group = vim.api.nvim_create_augroup("operator_aliases", { clear = true })
-vim.api.nvim_create_autocmd("ModeChanged", {
-  group = operator_alias_group,
-  callback = function()
-    if op_unmapper then
-      op_unmapper()
-      op_unmapper = nil
-    end
-    if vim.v.event.new_mode:sub(1, 2) ~= "no" then
-      return
-    end
-
-    local op = vim.v.operator
-    local lhs = op_maps[op]
-    if not lhs or vim.fn.maparg(lhs, "o", false, true).buffer == 1 or has_lazy_key(lhs, "o") then
-      return
-    end
-    local buf = vim.api.nvim_get_current_buf()
-    vim.keymap.set("o", lhs, op, { buffer = buf, nowait = true })
-
-    op_unmapper = function()
-      if vim.api.nvim_buf_is_valid(buf) then
-        vim.keymap.del("o", lhs, { buffer = buf })
-      end
-    end
-  end,
-})
+require("config.operator-aliases").setup()
 
 local m = { "n", "x", "o" } -- m for Motion
 local n = { "n", "x" } -- n for Normal
@@ -156,9 +115,9 @@ add(n, "<C-;>", "<C-d>", { desc = "Scroll Down" })
 add(n, "A", "C")
 add(n, "t", "p")
 add(n, "T", "P")
-nmapop("c", ">")
+add("n", "c", ">")
 add("x", "c", ">gv")
-nmapop("C", "<")
+add("n", "C", "<")
 add("x", "C", "<gv")
 add(n, "p", "r")
 add(n, "P", "R")
@@ -178,7 +137,7 @@ add("x", "<S-Tab>", "O") -- above but on same line in block visual mode
 add(n, "<leader>j", "J", { desc = "Join Lines" })
 add("n", "0", "m")
 
-nmapop("a", "c")
+add("n", "a", "c")
 add("x", "a", "c", { nowait = true })
 add("n", "o", "a")
 

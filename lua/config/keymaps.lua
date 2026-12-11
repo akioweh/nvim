@@ -22,6 +22,8 @@ local function clr(mode, lhs)
   add(mode, lhs, "<Nop>", { desc = "which_key_ignore" })
 end
 
+require("util.auto-o-remap").enable()
+
 local m = { "n", "x", "o" } -- m for Motion
 local n = { "n", "x" } -- n for Normal
 
@@ -106,9 +108,9 @@ add(n, "<C-;>", "<C-d>", { desc = "Scroll Down" })
 add(n, "A", "C")
 add(n, "t", "p")
 add(n, "T", "P")
-add({ "n", "o" }, "c", ">")
+add("n", "c", ">")
 add("x", "c", ">gv")
-add({ "n", "o" }, "C", "<")
+add("n", "C", "<")
 add("x", "C", "<gv")
 add(n, "p", "r")
 add(n, "P", "R")
@@ -128,7 +130,8 @@ add("x", "<S-Tab>", "O") -- above but on same line in block visual mode
 add(n, "<leader>j", "J", { desc = "Join Lines" })
 add("n", "0", "m")
 
-add(m, "a", "c", { nowait = true })
+add("n", "a", "c")
+add("x", "a", "c", { nowait = true })
 add("n", "o", "a")
 
 local textobjects = { '"', "'", "(", ")", "<", ">", "B", "W", "[", "]", "`", "b", "p", "s", "t", "w", "{", "}" }

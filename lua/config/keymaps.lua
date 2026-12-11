@@ -1,7 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Add mapping only if lazy handler does not already exist
+---Add mapping only if lazy handler does not already exist
 ---@param mode string|string[]
 ---@param lhs string
 ---@param rhs string|function

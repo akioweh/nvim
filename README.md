@@ -1,4 +1,4 @@
-- This is currently used with `NVIM v0.12`.
+- This is currently used with `NVIM v0.13`.
 - This is a LazyVim-based configuration.
   I plan on "lean"ify-ing it in the future...
 - Yes, I have very non-standard keybinds

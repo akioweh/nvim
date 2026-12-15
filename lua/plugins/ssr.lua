@@ -9,6 +9,7 @@ return {
         function()
           require("ssr").open()
         end,
+        mode = { "n", "x" },
         desc = "Structural Search and Replace",
       },
     },

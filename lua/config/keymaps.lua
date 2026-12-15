@@ -141,6 +141,18 @@ for _, obj in ipairs(textobjects) do
   add({ "x", "o" }, o_key, a_key)
 end
 
+-- incremental selection
+add({ "n", "x" }, "e", function()
+  if vim.treesitter.get_parser(0) then
+    vim.treesitter.select("parent", vim.v.count1)
+  end
+end, { desc = "Increment selection" })
+add("x", "E", function()
+  if vim.treesitter.get_parser(0) then
+    vim.treesitter.select("child", vim.v.count1)
+  end
+end, { desc = "Decrement selection" })
+
 add("n", "gci", "o<Esc>c_.<esc><cmd>normal gcc<cr>A<bs>", { silent = true, desc = "Comment Above" })
 add("n", "gcI", "O<Esc>c_.<esc><cmd>normal gcc<cr>A<bs>", { silent = true, desc = "Comment Below" })
 

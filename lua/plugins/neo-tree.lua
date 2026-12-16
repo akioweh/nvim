@@ -2,6 +2,9 @@
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",
+    init = function()
+      vim.g.loaded_nvim_dir_plugin = 1
+    end,
     opts = {
       window = {
         width = 28,

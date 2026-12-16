@@ -219,6 +219,9 @@ end, { desc = "Quickfix List", silent = true })
 add("n", "[q", vim.cmd.cprev, { desc = "Previous Quickfix", silent = true })
 add("n", "]q", vim.cmd.cnext, { desc = "Next Quickfix", silent = true })
 
+add(m, "[h", "[c", { desc = "Previous Diff Change" })
+add(m, "]h", "]c", { desc = "Next Diff Change" })
+
 -- diagnostics
 local diagnostic_goto = function(next, severity)
   return function()

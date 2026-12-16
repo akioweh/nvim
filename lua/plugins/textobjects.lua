@@ -220,4 +220,39 @@ return {
       end
     end,
   },
+  {
+    "nvim-mini/mini.ai",
+    opts = {
+      mappings = {
+        around = "o",
+        around_next = "",
+        inside_next = "",
+        around_last = "",
+        inside_last = "",
+      },
+    },
+  },
+  {
+    "folke/snacks.nvim",
+    ---@type snacks.Config
+    opts = {
+      scope = {
+        -- stylua: ignore
+        keys = {
+          textobject = {
+            ii = false,
+            ai = false,
+            iI = { cursor = false, edge = false, linewise = true, treesitter = { enabled = false }, desc = "Inner indent" },
+            oI = { cursor = false, edge = true, linewise = true, treesitter = { enabled = false }, desc = "Around indent" },
+          },
+          jump = {
+            ["[i"] = false,
+            ["]i"] = false,
+            ["[I"] = { min_size = 1, bottom = false, cursor = false, treesitter = { enabled = false }, desc = "Indent start" },
+            ["]I"] = { min_size = 1, bottom = true, cursor = false, treesitter = { enabled = false }, desc = "Indent end" },
+          },
+        },
+      },
+    },
+  },
 }

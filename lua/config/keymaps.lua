@@ -134,7 +134,7 @@ add("n", "a", "c")
 add("x", "a", "c", { nowait = true })
 add("n", "o", "a")
 
-local textobjects = { '"', "'", "(", ")", "<", ">", "B", "W", "[", "]", "`", "b", "p", "s", "t", "w", "{", "}" }
+local textobjects = { '"', "'", "(", ")", "<", ">", "B", "W", "[", "]", "`", "b", "l", "p", "s", "t", "w", "{", "}" }
 for _, obj in ipairs(textobjects) do
   local a_key = "a" .. obj
   local o_key = "o" .. obj

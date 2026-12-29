@@ -22,6 +22,7 @@ return {
         pylsp = { enabled = false, mason = false },
         ltex_plus = { mason = false },
         panache = { mason = false },
+        jdtls = { mason = false }, -- see zz-temp-overrides.lua for jdtls opts override
       },
       -- this is passed to vim.diagnostic.config() by LazyVim
       diagnostics = {

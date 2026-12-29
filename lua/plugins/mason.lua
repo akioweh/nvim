@@ -5,7 +5,6 @@ return {
     opts = function(_, opts)
       -- List of packages to exclude from automatic installation
       local exclude_packages = {
-        "haskell-debug-adapter",
         "haskell-language-server",
         "debugpy",
         "clangd",

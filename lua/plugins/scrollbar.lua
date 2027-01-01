@@ -17,6 +17,9 @@ return {
     opts = {
       exclude = {
         filetypes = {
+          aerial = true,
+          ["codediff-explorer"] = true,
+          ["gitsigns-blame"] = true,
           ["neo-tree"] = true,
         },
       },

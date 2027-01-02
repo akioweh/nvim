@@ -17,7 +17,7 @@ Some me-specific things that you might want to change:
 - [ ] ~migrate to blink v2~ (deferred until v2 is stable)
 - [ ] increase LanguageTool quality: polish up new `lt-utils.nvim` plugin (the LanguageTool thing)
   - [ ] fix msg spam
-  - [ ] replace `ltex-plus` (??)
+  - [x] replace `ltex-plus` (??)
     it uses a *lot* (as much as LanguageTool itself) of memory for idk why
 - [ ] replace `typst-preview.nvim`: do our own (minimal) Typst preview plugin using `tinymist`'s native live-preview
 - [ ] maximally reduce complexity, increase modernness, and favor nativeness
